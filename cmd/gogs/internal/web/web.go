@@ -48,7 +48,7 @@ import (
 
 // Run starts the web server with the given configuration path and port override.
 func Run(configPath string, portOverride int) error {
-	err := route.GlobalInit(configPath)
+	err := globalInit(configPath)
 	if err != nil {
 		return errors.Wrap(err, "initialize application")
 	}
@@ -80,8 +80,6 @@ func Run(configPath string, portOverride int) error {
 			m.Get("/users", route.ExploreUsers)
 			m.Get("/organizations", route.ExploreOrganizations)
 		}, ignSignIn)
-		m.Combo("/install", route.InstallInit).Get(route.Install).
-			Post(bindIgnErr(form.Install{}), route.InstallPost)
 		m.Get("/^:type(issues|pulls)$", reqSignIn, user.Issues)
 
 		// ***** START: User *****
